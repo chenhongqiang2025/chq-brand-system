@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHQ 品牌设计系统 · Brand System v1.0</title>
+<style>
+:root{
+  --yellow:#FFC72C; --gold:#E6AD11;
+  --green:#125000; --green2:#116666; --green3:#108333; --green-d:#14532D;
+  --ink:#1D1D1F; --ink2:#3C3C3C; --ink3:#525252;
+  --white:#FFFFFF; --bg:#F9FAFB; --line:#E5E7EB;
+  --dark:#121212;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter","Helvetica Neue","Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+.serif{font-family:"Georgia","Songti SC",serif}
+.mono{font-family:"SF Mono","Consolas",monospace}
+
+/* ---------- 登录门 ---------- */
+#gate{position:fixed;inset:0;background:var(--dark);display:flex;align-items:center;justify-content:center;z-index:100}
+#gate .box{background:#1C1C1E;border:1px solid #333;border-radius:20px;padding:36px 38px;width:350px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#gate .box .mark{width:44px;height:44px;background:var(--yellow);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--ink);font-size:22px;margin-bottom:18px}
+#gate h3{color:#fff;font-size:20px;margin-bottom:6px}
+#gate p{color:#999;font-size:13px;margin-bottom:20px}
+#gate input{width:100%;height:44px;background:#2A2A2C;border:1px solid #3A3A3C;border-radius:12px;color:#fff;padding:0 14px;font-size:15px;margin-bottom:12px;outline:none}
+#gate input:focus{border-color:var(--yellow)}
+#gate button{width:100%;height:44px;border:0;border-radius:12px;background:var(--yellow);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
+#gate .err{color:#FF7A6E;font-size:12px;margin-top:10px;min-height:16px}
+
+/* ---------- 导航 ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:26px;padding:16px 40px;background:rgba(18,18,18,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;letter-spacing:.04em}
+nav .logo .sq{width:28px;height:28px;background:var(--yellow);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:900}
+nav a{color:#CCC;text-decoration:none;font-size:13.5px;transition:color .2s}
+nav a:hover{color:var(--yellow)}
+nav .right{margin-left:auto;color:#888;font-size:12px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:820px;background:var(--dark);color:#fff;display:flex;align-items:center;overflow:hidden}
+#particle{position:absolute;inset:0;z-index:1}
+.hero .silk{position:absolute;right:-10%;top:0;height:100%;width:70%;z-index:0;opacity:.9}
+.hero .inner{position:relative;z-index:2;padding:0 8vw;max-width:1100px}
+.hero .tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-size:14px;padding:8px 18px;border-radius:4px;letter-spacing:.08em;margin-bottom:34px}
+.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.08;font-weight:900;letter-spacing:-.01em;margin-bottom:26px}
+.hero h1 .g{color:var(--yellow)}
+.hero .sub{font-size:clamp(16px,2vw,22px);color:#C9C9CE;max-width:560px;line-height:1.6}
+.hero .rule{width:120px;height:4px;background:var(--yellow);margin-top:34px;border-radius:2px}
+.hero .stats{display:flex;gap:48px;margin-top:56px;flex-wrap:wrap}
+.hero .stats .n{font-size:30px;font-weight:900;color:var(--yellow)}
+.hero .stats .l{font-size:13px;color:#999;margin-top:4px}
+
+/* ---------- 通用区块 ---------- */
+section{padding:100px 8vw;max-width:1400px;margin:0 auto}
+.kicker{font-size:13px;letter-spacing:.22em;color:var(--gold);font-weight:700;margin-bottom:14px}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.01em;margin-bottom:14px}
+.lead{color:var(--ink3);font-size:16px;max-width:640px;line-height:1.7;margin-bottom:48px}
+
+/* reveal：初始可见，JS 接管后再加隐藏，避免无 JS / 未滚动时内容消失 */
+.rev{transition:opacity .7s ease,transform .7s ease}
+.rev.hidden{opacity:0;transform:translateY(28px)}
+.rev.in{opacity:1;transform:none}
+
+/* ---------- 色彩 ---------- */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.sw{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.sw .chip{height:120px;display:flex;align-items:flex-end;padding:16px}
+.sw .body{padding:16px 18px}
+.sw .name{font-weight:700;font-size:15px;margin-bottom:4px}
+.sw .hex{font-family:var(--mono);font-size:13px;color:var(--ink3);margin-bottom:8px}
+.sw .use{font-size:13px;color:var(--ink3);line-height:1.5}
+.group-title{font-size:15px;font-weight:700;color:var(--ink2);margin:36px 0 16px}
+.group-title:first-of-type{margin-top:0}
+
+/* ---------- 字体 ---------- */
+.type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.type-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.type-card .label{font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-bottom:14px}
+.type-card .demo{color:var(--ink)}
+.type-card .meta{margin-top:16px;font-size:12.5px;color:var(--ink3);line-height:1.7}
+.h-display{font-size:40px;font-weight:900;letter-spacing:-.01em}
+.h-title{font-size:26px;font-weight:800}
+.h-body{font-size:16px;line-height:1.7}
+.h-num{font-size:32px;font-weight:900;color:var(--yellow);font-family:var(--mono)}
+
+/* ---------- 组件 ---------- */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.comp{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.comp h3{font-size:15px;margin-bottom:18px;color:var(--ink2)}
+/* 标签 */
+.tags{display:flex;gap:10px;flex-wrap:wrap}
+.tag{font-size:13px;padding:7px 15px;border-radius:20px;border:1px solid var(--line)}
+.tag.y{background:var(--yellow);color:var(--ink);border-color:var(--yellow);font-weight:700}
+.tag.g{background:var(--green);color:#fff}
+.tag.p{background:var(--bg);color:var(--ink2)}
+/* 按钮 */
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:13px 24px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.btn.g{background:var(--green);color:#fff}
+.btn.line{background:#fff;border:1px solid var(--ink2);color:var(--ink)}
+/* 卡片 */
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini{border-radius:14px;padding:20px}
+.mini.g{background:var(--green);color:#fff}
+.mini.y{background:var(--yellow);color:var(--ink)}
+.mini .no{font-size:22px;font-weight:900;opacity:.85}
+.mini h4{font-size:16px;margin:6px 0 8px}
+.mini p{font-size:13px;line-height:1.6;opacity:.9}
+/* 成就条 */
+.ach{display:flex;gap:20px;padding:18px 0;border-left:3px solid var(--yellow);padding-left:22px}
+.ach .n{font-size:28px;font-weight:900;color:var(--yellow);min-width:96px}
+.ach .t{font-weight:700;margin-bottom:4px}
+.ach .d{font-size:13px;color:var(--ink3);line-height:1.6}
+/* bullet */
+.blist{list-style:none}
+.blist li{position:relative;padding-left:24px;margin-bottom:14px;font-size:14.5px;color:var(--ink2);line-height:1.6}
+.blist li::before{content:"";position:absolute;left:2px;top:7px;border-left:8px solid var(--yellow);border-top:6px solid transparent;border-bottom:6px solid transparent}
+/* 环形图 */
+.donut{width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--yellow) 0 45%,var(--ink) 45% 80%,#888 80% 100%);position:relative;margin:0 auto}
+.donut::after{content:"";position:absolute;inset:38px;background:#fff;border-radius:50%}
+.donut .cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;font-size:12px;color:var(--ink2)}
+
+/* ---------- 场景 ---------- */
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.scene{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:380px;position:relative;display:flex;flex-direction:justify-content-end}
+.scene.dark{background:var(--dark);color:#fff;padding:36px}
+.scene.light{background:var(--bg);padding:36px}
+.scene .stype{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:700;margin-bottom:auto}
+.scene h3{font-size:26px;font-weight:900;margin:18px 0 10px}
+.scene.dark h3{color:#fff}
+.scene .sdesc{font-size:13.5px;line-height:1.7;color:var(--ink3);max-width:300px}
+.scene.dark .sdesc{color:#BBB}
+.scene .mini-flow{position:absolute;right:-30px;bottom:-30px;width:60%;height:70%;opacity:.5;filter:blur(1px)}
+
+/* ---------- 技术栈墙 ---------- */
+.stack{display:flex;flex-wrap:wrap;gap:14px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 22px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;transition:all .25s}
+.chip.hidden{opacity:0;transform:translateY(16px)}
+.chip.in{opacity:1;transform:none}
+.chip:hover{border-color:var(--yellow);background:var(--yellow);color:var(--ink);transform:translateY(-4px)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.chip:hover .dot{background:var(--ink)}
+
+/* ---------- 动效 ---------- */
+.motion{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .25s}
+.mcard:hover{transform:rotateX(4deg) rotateY(-4deg) translateY(-4px)}
+.mcard .ic{font-size:26px;margin-bottom:14px}
+.mcard h4{font-size:16px;margin-bottom:8px}
+.mcard p{font-size:13px;color:var(--ink3);line-height:1.6}
+
+/* ---------- 页脚 ---------- */
+footer{background:var(--dark);color:#999;padding:50px 8vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+footer .fbrand{color:#fff;font-weight:800;font-size:18px}
+footer .fbrand span{color:var(--yellow)}
+footer small{line-height:1.8}
+
+@media (max-width:860px){
+  nav{padding:14px 20px;gap:16px;overflow-x:auto}
+  nav a{white-space:nowrap}
+  .hero .inner{padding:0 6vw}
+  .hero h1{font-size:28px;overflow-wrap:break-word}
+  .hero .sub{overflow-wrap:break-word}
+  .scenes,.cards2{grid-template-columns:1fr}
+  .swatches{grid-template-columns:1fr}
+  section{padding:70px 6vw}
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="box">
+    <div class="mark">C</div>
+    <h3>CHQ Brand System</h3>
+    <p>品牌设计系统参考站 · 内部访问</p>
+    <input id="gUser" placeholder="账号" autocomplete="username">
+    <input id="gPass" type="password" placeholder="口令" autocomplete="current-password">
+    <button id="gBtn">进入</button>
+    <div class="err" id="gErr"></div>
+  </div>
+</div>
+
+<nav>
+  <div class="logo"><span class="sq">C</span> CHQ BRAND</div>
+  <a href="#color">色彩</a>
+  <a href="#type">字体</a>
+  <a href="#components">组件</a>
+  <a href="#scenes">场景</a>
+  <a href="#stack">技术栈</a>
+  <a href="#motion">动效</a>
+  <span class="right mono">v1.0 · 2026-12-07</span>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <canvas id="particle"></canvas>
+  <svg class="silk" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="silkG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFC72C" stop-opacity=".95"/>
+        <stop offset=".5" stop-color="#E6AD11" stop-opacity=".75"/>
+        <stop offset="1" stop-color="#8A6A14" stop-opacity=".55"/>
+      </linearGradient>
+      <linearGradient id="silkG2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#3A3A3C"/>
+        <stop offset="1" stop-color="#1D1D1F"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#silkG2)" d="M120,0 C300,120 80,260 260,400 C420,520 180,660 340,900 L600,900 L600,0 Z"/>
+    <path fill="url(#silkG)" d="M200,0 C380,140 140,300 320,440 C470,560 240,700 400,900 L600,900 L600,0 Z" opacity=".85"/>
+  </svg>
+  <div class="inner">
+    <div class="tag">BRAND SYSTEM · V1.0</div>
+    <h1>Where Ideas, Strategy,<br>and <span class="g">Execution</span> Create Real Value</h1>
+    <p class="sub">理念 · 战略 · 执行，共创真实价值。CHQ 品牌视觉与组件的统一参考基准，各项目因地制宜取用。</p>
+    <div class="rule"></div>
+    <div class="stats">
+      <div><div class="n mono">06</div><div class="l">业务部门方向</div></div>
+      <div><div class="n mono">12+</div><div class="l">已上线站点</div></div>
+      <div><div class="n mono">2</div><div class="l">明暗双场景</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- 色彩 -->
+<section id="color">
+  <div class="kicker rev">01 / COLOR</div>
+  <h2 class="rev">品牌色彩系统</h2>
+  <p class="lead rev">取自高级商务模板明黄系列：明黄为唯一强调色，墨绿承担专业与信任，近黑与浅灰构成中性骨架。强调色只用于关键动作与数据，不铺满。</p>
+
+  <div class="group-title rev">品牌强调色</div>
+  <div class="swatches rev">
+    <div class="sw"><div class="chip" style="background:#FFC72C"></div><div class="body"><div class="name">明黄 Yellow</div><div class="hex mono">#FFC72C</div><div class="use">主强调：标签、下划线、关键数字、主按钮、黄卡</div></div></div>
+    <div class="sw"><div class="chip" style="background:#E6AD11"></div><div class="body"><div class="name">深金 Gold</div><div class="hex mono">#E6AD11</div><div class="use">黄卡渐变暗部、次级强调、悬浮态</div></div></div>
+  </div>
+
+  <div class="group-title rev">专业绿系</div>
+  <div class="swatches rev">
+    <div class="sw"><div class="chip" style="background:#125000"></div><div class="body"><div class="name">墨绿 Green</div><div class="hex mono">#125000</div><div class="use">绿卡主色、深色组件背景</div></div></div>
+    <div class="sw"><div class="chip" style="background:#116666"></div><div class="body"><div class="name">松绿 Teal</div><div class="hex mono">#116666</div><div class="use">辅助绿、图表第二序列</div></div></div>
+    <div class="sw"><div class="chip" style="background:#108333"></div><div class="body"><div class="name">翠绿 Emerald</div><div class="hex mono">#108333</div><div class="use">正向状态、成功标识</div></div></div>
+    <div class="sw"><div class="chip" style="background:#14532D"></div><div class="body"><div class="name">深林 Green-Dark</div><div class="hex mono">#14532D</div><div class="use">绿系压底、深色文字对比</div></div></div>
+  </div>
+
+  <div class="group-title rev">中性色</div>
+  <div class="swatches rev">
+    <div class="sw"><div class="chip" style="background:#1D1D1F"></div><div class="body"><div class="name">近黑 Ink</div><div class="hex mono">#1D1D1F</div><div class="use">主标题、深色底、正文重色</div></div></div>
+    <div class="sw"><div class="chip" style="background:#3C3C3C"></div><div class="body"><div class="name">炭灰 Ink2</div><div class="hex mono">#3C3C3C</div><div class="use">次级标题、正文</div></div></div>
+    <div class="sw"><div class="chip" style="background:#525252"></div><div class="body"><div class="name">中灰 Ink3</div><div class="hex mono">#525252</div><div class="use">说明文字、辅助信息</div></div></div>
+    <div class="sw"><div class="chip" style="background:#F9FAFB;border-bottom:1px solid #E5E7EB"></div><div class="body"><div class="name">纸白 BG</div><div class="hex mono">#F9FAFB</div><div class="use">浅色页面底色、卡片底</div></div></div>
+    <div class="sw"><div class="chip" style="background:#E5E7EB"></div><div class="body"><div class="name">线条 Line</div><div class="hex mono">#E5E7EB</div><div class="use">分隔线、卡片描边、禁用底</div></div></div>
+  </div>
+</section>
+
+<!-- 字体 -->
+<section id="type">
+  <div class="kicker rev">02 / TYPOGRAPHY</div>
+  <h2 class="rev">字体与字号阶梯</h2>
+  <p class="lead rev">标题用粗黑无衬线、大字号、紧字距；正文保持宽松行距；数字用等宽字体突出。中文回落思源黑体 / 雅黑。</p>
+  <div class="type-grid">
+    <div class="type-card rev">
+      <div class="label">DISPLAY · 封面大标题</div>
+      <div class="demo h-display">Brand Value</div>
+      <div class="meta">900 字重 / 40–72px / 字距 -0.01em<br>英文 Inter · 中文思源黑体 Bold</div>
+    </div>
+    <div class="type-card rev">
+      <div class="label">TITLE · 区块标题</div>
+      <div class="demo h-title">两种做法，对照着看</div>
+      <div class="meta">800 字重 / 26px / 左对齐<br>用于页面与卡片标题</div>
+    </div>
+    <div class="type-card rev">
+      <div class="label">BODY · 正文</div>
+      <div class="demo h-body">业务专家负责诊断痛点与方向，AI 团队承接后续闭环与落地，采用迭代方式压缩咨询周期。</div>
+      <div class="meta">400 字重 / 16px / 行距 1.7<br>说明文字降一级灰度</div>
+    </div>
+    <div class="type-card rev">
+      <div class="label">NUMBER · 关键数字</div>
+      <div class="demo h-num">+35% · 150+ · $72M</div>
+      <div class="meta">900 字重 / 等宽字体 / 明黄<br>数字与单位同行，不拆行</div>
+    </div>
+  </div>
+</section>
+
+<!-- 组件 -->
+<section id="components">
+  <div class="kicker rev">03 / COMPONENTS</div>
+  <h2 class="rev">基础组件库</h2>
+  <p class="lead rev">所有组件按模板圆角、留白与配色约束抽取，可直接复用到后续站点与 PPT。</p>
+  <div class="comp-grid">
+
+    <div class="comp rev">
+      <h3>标签 Tag</h3>
+      <div class="tags">
+        <span class="tag y">业务诊断</span>
+        <span class="tag g">AI 原生</span>
+        <span class="tag p">方法论</span>
+      </div>
+    </div>
+
+    <div class="comp rev">
+      <h3>按钮 Button</h3>
+      <div class="btns">
+        <button class="btn y">主行动</button>
+        <button class="btn g">次级行动</button>
+        <button class="btn line">描边</button>
+      </div>
+    </div>
+
+    <div class="comp rev">
+      <h3>交错卡片 Card</h3>
+      <div class="cards2">
+        <div class="mini g"><div class="no">01</div><h4>咨询策略调整</h4><p>聚焦高 ROI 最小闭环域诊断</p></div>
+        <div class="mini y"><div class="no">02</div><h4>交付验证模式</h4><p>智能体快速验证业务蓝图</p></div>
+      </div>
+    </div>
+
+    <div class="comp rev">
+      <h3>成就条 Achievement</h3>
+      <div class="ach"><div class="n mono">+35%</div><div><div class="t">Revenue Growth</div><div class="d">关键指标左侧黄竖线引导，数字先行</div></div></div>
+      <div class="ach"><div class="n mono">150+</div><div><div class="t">New Clients</div><div class="d">说明文字降灰度，不抢数字</div></div></div>
+    </div>
+
+    <div class="comp rev">
+      <h3>箭头列表 Bullet</h3>
+      <ul class="blist">
+        <li>业务专家负责诊断痛点与方向</li>
+        <li>AI 团队承接后续闭环与落地</li>
+        <li>采用迭代方式压缩咨询周期</li>
+      </ul>
+    </div>
+
+    <div class="comp rev">
+      <h3>环形图 Donut</h3>
+      <div class="donut"><div class="cap">Composition<br>45 / 35 / 20</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 场景 -->
+<section id="scenes">
+  <div class="kicker rev">04 / SCENES</div>
+  <h2 class="rev">明暗双场景</h2>
+  <p class="lead rev">模板分封面深色与内容浅色两套氛围：深色用于封面、结尾、重点主张；浅色用于正文、表格、对照分析。</p>
+  <div class="scenes">
+    <div class="scene dark rev">
+      <div class="stype">DARK · 封面 / 结尾</div>
+      <h3>Thank You</h3>
+      <div class="sdesc">近黑底 + 金色丝绸氛围，白色大标题，明黄短下划线收尾，左侧留主张、右侧留视觉。</div>
+      <svg class="mini-flow" viewBox="0 0 300 300"><path fill="#FFC72C" d="M60,0 C200,80 40,160 180,240 C240,280 120,300 220,300 L300,300 L300,0 Z" opacity=".7"/></svg>
+    </div>
+    <div class="scene light rev">
+      <div class="stype">LIGHT · 内容 / 对照</div>
+      <h3>Our Vision</h3>
+      <div class="sdesc">纸白底 + 墨绿/明黄交错卡片，灰黑流体作右侧氛围；标题近黑粗体，正文中灰，留白充足。</div>
+      <svg class="mini-flow" viewBox="0 0 300 300"><path fill="#3C3C3C" d="M80,0 C220,90 60,170 200,250 C250,280 140,300 230,300 L300,300 L300,0 Z" opacity=".35"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 技术栈 -->
+<section id="stack">
+  <div class="kicker rev">05 / STACK</div>
+  <h2 class="rev">能力与技术栈墙</h2>
+  <p class="lead rev">CHQ 现有业务方向与能力标签，作为站点页脚、方案首页的标签素材；悬停翻黄，入场依次浮现。</p>
+  <div class="stack" id="stackWall">
+    <div class="chip"><span class="dot"></span>AI 原生解决方案</div>
+    <div class="chip"><span class="dot"></span>智能体 / Agent</div>
+    <div class="chip"><span class="dot"></span>知识图谱与本体论</div>
+    <div class="chip"><span class="dot"></span>数据标注</div>
+    <div class="chip"><span class="dot"></span>短剧与内容工作室</div>
+    <div class="chip"><span class="dot"></span>电商与零售方案</div>
+    <div class="chip"><span class="dot"></span>具身智能</div>
+    <div class="chip"><span class="dot"></span>企业培训</div>
+    <div class="chip"><span class="dot"></span>采购域咨询</div>
+    <div class="chip"><span class="dot"></span>业务流程诊断</div>
+    <div class="chip"><span class="dot"></span>最小闭环验证</div>
+    <div class="chip"><span class="dot"></span>ROI 测算</div>
+  </div>
+</section>
+
+<!-- 动效 -->
+<section id="motion">
+  <div class="kicker rev">06 / MOTION</div>
+  <h2 class="rev">动态与 3D 效果参考</h2>
+  <p class="lead rev">原生 Canvas 与 CSS 实现，不依赖重型第三方库，保证 Pages 加载快、离线可开。</p>
+  <div class="motion">
+    <div class="mcard rev"><div class="ic">✨</div><h4>金色粒子</h4><p>Hero 背景微粒漂浮与连线，鼠标靠近产生扰动；密度按屏幕宽度自适应。</p></div>
+    <div class="mcard rev"><div class="ic">🌊</div><h4>丝绸流体</h4><p>SVG 渐变路径模拟模板中的金色 / 灰黑飘带，作为封面与场景的右侧氛围。</p></div>
+    <div class="mcard rev"><div class="ic">🧊</div><h4>3D 倾斜卡片</h4><p>悬停时卡片按鼠标位置做轻微 rotateX / rotateY，离开回弹，用于组件与能力卡。</p></div>
+    <div class="mcard rev"><div class="ic">📈</div><h4>滚动入场</h4><p>IntersectionObserver 驱动淡入上移，标签墙依次浮现；减少一次性倾泻。</p></div>
+    <div class="mcard rev"><div class="ic">⚡</div><h4>悬停流光</h4><p>按钮与标签悬浮上移、翻色；强调色只在交互点出现，保持页面克制。</p></div>
+    <div class="mcard rev"><div class="ic">📱</div><h4>响应式</h4><p>网格自动折行，窄屏单列；图表与卡片不横向溢出，表格内部滚动。</p></div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="fbrand">CHQ <span>BRAND SYSTEM</span> · v1.0</div>
+    <small>品牌永久参考基准 · 各项目因地制宜取用<br>基准模板：高级商务 PPT 模版-明黄系列</small>
+  </div>
+  <small class="mono">2026-12-07 · 内部设计参考 · 不含客户敏感信息</small>
+</footer>
+
+<script>
+// ---------- 登录门 ----------
+const GATE = { enabled:false, user:"chenhongqiang", pass:"123456", key:"chq_brand_gate_v1" };
+(function(){
+  const gate=document.getElementById('gate');
+  if(!GATE.enabled){gate.style.display='none';return;}
+  if(localStorage.getItem(GATE.key)==='ok'){gate.style.display='none';return;}
+  const btn=document.getElementById('gBtn'),err=document.getElementById('gErr');
+  function auth(){
+    const u=document.getElementById('gUser').value.trim(),p=document.getElementById('gPass').value.trim();
+    if(u===GATE.user&&p===GATE.pass){localStorage.setItem(GATE.key,'ok');gate.style.display='none';}
+    else{err.textContent='账号或口令不正确';}
+  }
+  btn.onclick=auth;
+  document.getElementById('gPass').addEventListener('keydown',e=>{if(e.key==='Enter')auth();});
+})();
+
+// ---------- 粒子 ----------
+(function(){
+  const cv=document.getElementById('particle'),ctx=cv.getContext('2d');
+  let W,H,pts=[],mouse={x:-999,y:-999};
+  function resize(){
+    W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+    const n=Math.min(90,Math.floor(W*H/16000));
+    pts=Array.from({length:n},()=>({
+      x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,
+      r:Math.random()*2+1,
+      c:Math.random()>.7?'255,199,44':'200,200,205'
+    }));
+  }
+  function step(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);
+      if(d<120){p.x+=dx/d*.6;p.y+=dy/d*.6;}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${p.c},.8)`;ctx.fill();
+    }
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<110){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=`rgba(255,199,44,${.12*(1-d/110)})`;ctx.lineWidth=1;ctx.stroke();}
+    }
+    requestAnimationFrame(step);
+  }
+  cv.parentElement.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+  window.addEventListener('resize',resize);resize();step();
+})();
+
+// ---------- 滚动入场 ----------
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('hidden');e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>{el.classList.add('hidden');io.observe(el);});
+
+// 标签墙依次入场
+const stack=document.getElementById('stackWall');
+const cio=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){
+    [...stack.children].forEach((c,i)=>setTimeout(()=>{c.classList.remove('hidden');c.classList.add('in');},i*70));
+    cio.unobserve(stack);
+  }});
+},{threshold:.2});
+[...stack.children].forEach(c=>c.classList.add('hidden'));
+cio.observe(stack);
+
+// ---------- 3D 倾斜 ----------
+document.querySelectorAll('.mcard,.chip').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`rotateX(${ -y*8}deg) rotateY(${ x*8}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='';});
+});
+</script>
+</body>
+</html>
