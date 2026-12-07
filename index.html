@@ -43,8 +43,11 @@ nav .right{margin-left:auto;color:#888;font-size:12px}
 .hero{position:relative;min-height:820px;background:var(--dark);color:#fff;display:flex;align-items:center;overflow:hidden}
 #particle{position:absolute;inset:0;z-index:1}
 .hero .silk{position:absolute;right:-10%;top:0;height:100%;width:70%;z-index:0;opacity:.9}
-.hero .silk .breath{animation:breath 8s ease-in-out infinite}
-@keyframes breath{0%,100%{opacity:.7}50%{opacity:1}}
+.hero .silk .s1{animation:drift1 24s ease-in-out infinite alternate, breath 12s ease-in-out infinite}
+.hero .silk .s2{animation:drift2 30s ease-in-out infinite alternate, breath 14s ease-in-out infinite}
+@keyframes drift1{from{transform:translateY(0) skewX(0deg)}to{transform:translateY(-26px) skewX(1.5deg)}}
+@keyframes drift2{from{transform:translateY(0) skewX(0deg)}to{transform:translateY(22px) skewX(-1.5deg)}}
+@keyframes breath{0%,100%{opacity:.72}50%{opacity:1}}
 .hero .inner{position:relative;z-index:2;padding:0 8vw;max-width:1100px}
 .hero .tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-size:14px;padding:8px 18px;border-radius:4px;letter-spacing:.08em;margin-bottom:34px}
 .hero h1{font-size:clamp(38px,6vw,72px);line-height:1.08;font-weight:900;letter-spacing:-.01em;margin-bottom:26px}
@@ -143,15 +146,15 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.01em;margin
 /* ---------- 流体演示 ---------- */
 .fluid{position:relative;height:300px;border-radius:22px;overflow:hidden;background:var(--dark);margin-top:10px}
 .fluid svg{position:absolute;inset:0;width:100%;height:100%}
-.fluid .wave{animation:drift 12s ease-in-out infinite alternate}
-.fluid .wave.w2{animation-duration:9s;animation-delay:-3s}
-.fluid .wave.w3{animation-duration:15s;animation-delay:-6s}
+.fluid .wave{animation:drift 22s ease-in-out infinite alternate}
+.fluid .wave.w2{animation-duration:18s;animation-delay:-4s}
+.fluid .wave.w3{animation-duration:28s;animation-delay:-8s}
 @keyframes drift{
   0%{transform:translateX(-4%) translateY(0)}
   50%{transform:translateX(3%) translateY(10px)}
   100%{transform:translateX(-2%) translateY(-6px)}
 }
-.fluid .shine{animation:shine 6s linear infinite}
+.fluid .shine{animation:shine 14s linear infinite}
 @keyframes shine{
   0%{opacity:.5}
   50%{opacity:.95}
@@ -259,8 +262,8 @@ footer small{line-height:1.8}
         <stop offset="1" stop-color="#1D1D1F"/>
       </linearGradient>
     </defs>
-    <path class="breath" fill="url(#silkG2)" d="M120,0 C300,120 80,260 260,400 C420,520 180,660 340,900 L600,900 L600,0 Z"/>
-    <path class="breath" fill="url(#silkG)" d="M200,0 C380,140 140,300 320,440 C470,560 240,700 400,900 L600,900 L600,0 Z" opacity=".85"/>
+    <path class="s1" fill="url(#silkG2)" d="M120,0 C300,120 80,260 260,400 C420,520 180,660 340,900 L600,900 L600,0 Z"/>
+    <path class="s2" fill="url(#silkG)" d="M200,0 C380,140 140,300 320,440 C470,560 240,700 400,900 L600,900 L600,0 Z" opacity=".85"/>
   </svg>
   <div class="inner">
     <div class="tag">BRAND SYSTEM · V1.0</div>
@@ -415,7 +418,7 @@ footer small{line-height:1.8}
 <section id="fluid">
   <div class="kicker rev">04B / MOTION FLUID</div>
   <h2 class="rev">金色流动 · 丝滑演示</h2>
-  <p class="lead rev">金黄丝绸多层波浪持续缓动，渐变明度周期性流动；用于封面分隔带、章节过渡与数据氛围底图。纯 SVG + CSS 动画，无视频、无第三方库。</p>
+  <p class="lead rev">金黄丝绸多层波浪以长周期、低流速大气慢流动，渐变明度周期性舒缓变化；用于封面右侧氛围、分隔带与章节过渡。纯 SVG + CSS 动画，无视频、无第三方库。</p>
   <div class="fluid rev">
     <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
       <defs>
@@ -439,7 +442,7 @@ footer small{line-height:1.8}
       <path class="wave w1 shine" fill="url(#fB)" d="M0,240 C240,180 420,280 640,220 C860,160 1040,260 1200,210 L1200,300 L0,300 Z" opacity=".9"/>
     </svg>
     <div class="fnote">
-      <h3>丝绸缓动 · 12s / 9s / 15s 三层错峰</h3>
+      <h3>丝绸慢流动 · 22s / 18s / 28s 三层错峰</h3>
       <p>位移与明度循环往复，波浪相位错开，形成连续丝滑的流体观感。</p>
     </div>
   </div>
