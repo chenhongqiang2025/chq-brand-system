@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D 流体演示 · WebGL · CHQ Brand</title>
+<style>
+:root{
+  --yellow:#FFC72C; --gold:#E6AD11; --dark:#121212;
+  --ink:#1D1D1F; --ink2:#3C3C3C; --ink3:#525252; --bg:#F9FAFB; --line:#E5E7EB;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter","Helvetica Neue","Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 6vw 80px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.top .sq{width:30px;height:30px;background:var(--yellow);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--ink)}
+.top a{color:var(--ink3);font-size:13px;text-decoration:none}
+.top a:hover{color:var(--gold)}
+h1{font-size:clamp(26px,3vw,36px);font-weight:900;margin:14px 0 10px}
+.lead{color:var(--ink3);font-size:15px;line-height:1.7;max-width:680px;margin-bottom:30px}
+
+/* 技术栈对照表 */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);margin-bottom:34px}
+table{width:100%;min-width:640px;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:14px;margin-bottom:0}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);font-size:12.5px;letter-spacing:.08em;color:var(--ink2)}
+td:first-child{font-weight:700;white-space:nowrap}
+td .tag{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:8px;margin-left:6px}
+.tag.off{background:#EAF3EA;color:#14532D}
+.tag.lib{background:#FFF4D6;color:#8A6A14}
+tr:last-child td{border-bottom:0}
+.note{font-size:12.5px;color:var(--ink3);margin-top:8px;line-height:1.6}
+
+/* 流体画布区 */
+.stage{position:relative;height:520px;border-radius:22px;overflow:hidden;background:var(--dark);border:1px solid var(--line)}
+#gl,#c2d{position:absolute;inset:0;width:100%;height:100%;display:block}
+#c2d{display:none}
+.stage .cap{position:absolute;left:26px;bottom:22px;color:#fff;z-index:2;background:rgba(18,18,18,.55);padding:12px 16px;border-radius:14px;backdrop-filter:blur(6px);max-width:360px}
+.stage .cap h3{font-size:17px;font-weight:900;margin-bottom:5px}
+.stage .cap p{font-size:12.5px;color:#C9C9CE;line-height:1.6}
+.fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#999;font-size:14px;text-align:center;padding:20px}
+@media (max-width:720px){
+  .stage{height:380px}
+  table{font-size:12.5px}
+  th,td{padding:10px 12px}
+  td:first-child{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="sq">C</span>
+    <a href="../index.html">← 返回品牌系统参考站</a>
+  </div>
+  <h1>3D 动态流体 · 技术栈演示</h1>
+  <p class="lead">下面这块画布用原生 WebGL 着色器实时渲染：网格顶点按多层正弦位移形成丝绸起伏，片元按高度混合深金 / 明黄并叠加移动流光。无第三方库、无 CDN，单文件可离线打开，可直接复用到品牌封面与章节主视觉。</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>方案</th><th>技术栈</th><th>效果边界</th><th>依赖 / 代价</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>CSS / SVG 波浪<span class="tag off">已用于品牌站</span></td>
+        <td>transform + keyframes + SVG path 多层错峰</td>
+        <td>2.5D 飘带氛围，位移与明度循环；不能做真立体起伏与光照</td>
+        <td>零依赖、最省，适合封面分隔带、章节过渡</td>
+      </tr>
+      <tr>
+        <td>Canvas 2D 粒子<span class="tag off">已用于品牌站</span></td>
+        <td>2D 微粒漂浮 + 近距连线 + 鼠标扰动</td>
+        <td>平面粒子流，可交互；无立体体积感</td>
+        <td>零依赖、中等代码量，适合背景氛围层</td>
+      </tr>
+      <tr>
+        <td>原生 WebGL Shader<span class="tag off">本演示</span></td>
+        <td>顶点着色器位移 + 片元着色器光照 / 流光 + 网格索引缓冲</td>
+        <td>真 3D 起伏丝绸、高度着色、高光流动；GPU 逐帧计算</td>
+        <td>无第三方库，需写 GLSL；代码量中等，单文件可离线</td>
+      </tr>
+      <tr>
+        <td>Three.js / 粒子系统<span class="tag lib">重交互备选</span></td>
+        <td>Three.js 网格 / 粒子 / 后处理（辉光、折射）</td>
+        <td>最丰富：3D 粒子流、体积光、后期效果、模型接入</td>
+        <td>外部库或构建产物体积大，离线与加载受限</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">选型建议：品牌站点缀与过渡用 CSS/SVG + Canvas 即可；首屏主视觉要立体丝绸质感用原生 WebGL；展厅级重交互再上 Three.js。</p>
+
+  <div class="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="c2d" style="display:none"></canvas>
+    <div class="cap">
+      <h3>丝绸流体 · 实时渲染</h3>
+      <p>WebGL 顶点位移 + 高度着色 + 移动流光；不支持时自动降级为 Canvas 2D 多层波浪。时间驱动，无需视频素材。</p>
+    </div>
+    <div class="fallback" id="fb">当前环境 WebGL 与 2D 均不可用。</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const glCanvas=document.getElementById('gl');
+  const c2d=document.getElementById('c2d');
+  const fb=document.getElementById('fb');
+
+  /* ---------- Canvas 2D 兜底：多层金黄丝绸波浪 ---------- */
+  function start2D(){
+    glCanvas.style.display='none';
+    c2d.style.display='block';
+    const x=c2d.getContext('2d');
+    if(!x){fb.style.display='flex';return;}
+    let W,H;
+    function rs(){
+      const r=c2d.getBoundingClientRect();
+      W=c2d.width=r.width*devicePixelRatio;H=c2d.height=r.height*devicePixelRatio;
+    }
+    window.addEventListener('resize',rs);rs();
+    const layers=[
+      {base:0.55,amp:0.11,f:2.2,sp:0.9,top:'#3C3C3C',bot:'#1D1D1F'},
+      {base:0.68,amp:0.12,f:2.8,sp:1.2,top:'#8A6A14',bot:'#5C460C'},
+      {base:0.80,amp:0.11,f:3.4,sp:1.6,top:'#E6AD11',bot:'#FFC72C'}
+    ];
+    const t0=performance.now();
+    function frame(){
+      const t=(performance.now()-t0)/1000;
+      x.clearRect(0,0,W,H);
+      x.fillStyle='#121212';x.fillRect(0,0,W,H);
+      layers.forEach((L,li)=>{
+        x.beginPath();
+        x.moveTo(0,H);
+        for(let px=0;px<=W;px+=8){
+          const u=px/W;
+          const y=H*L.base + Math.sin(u*Math.PI*L.f + t*L.sp + li*1.7)*H*L.amp
+                          + Math.sin(u*Math.PI*L.f*2.1 - t*L.sp*0.7)*H*L.amp*0.4;
+          x.lineTo(px,y);
+        }
+        x.lineTo(W,H);x.closePath();
+        const g=x.createLinearGradient(0,H*L.base-H*L.amp,0,H);
+        g.addColorStop(0,L.top);g.addColorStop(1,L.bot);
+        x.fillStyle=g;x.fill();
+      });
+      requestAnimationFrame(frame);
+    }
+    frame();
+  }
+
+  /* ---------- WebGL 真 3D 丝绸波浪 ---------- */
+  const gl=glCanvas.getContext('webgl')||glCanvas.getContext('experimental-webgl');
+  if(!gl){start2D();return;}
+
+  const VERT=`
+    attribute vec2 aPos;
+    uniform float uTime;
+    varying float vH;
+    varying vec2 vUv;
+    void main(){
+      vUv = aPos*0.5+0.5;
+      float t = uTime;
+      float h = sin(aPos.x*3.0 + t*1.1)*0.10
+              + sin(aPos.y*4.0 - t*0.8)*0.09
+              + sin((aPos.x+aPos.y)*5.0 + t*1.5)*0.05;
+      vH = h;
+      vec2 p = aPos;
+      p.y += h*0.35;
+      gl_Position = vec4(p, 0.0, 1.0);
+    }`;
+  const FRAG=`
+    precision mediump float;
+    varying float vH;
+    varying vec2 vUv;
+    uniform float uTime;
+    void main(){
+      vec3 deep  = vec3(0.12,0.09,0.03);
+      vec3 gold  = vec3(0.90,0.68,0.07);
+      vec3 yellow= vec3(1.00,0.80,0.20);
+      float k = clamp(vH*2.2+0.62, 0.0, 1.0);
+      vec3 col = mix(deep, gold, k);
+      col = mix(col, gold*0.55, (1.0-vUv.y)*0.35);
+      float f = fract(vUv.y*3.0 - uTime*0.15);
+      float band = smoothstep(0.02,0.0,abs(f-0.5)-0.28);
+      col = mix(col, yellow, band*0.65*k);
+      float vig = smoothstep(1.25,0.35,length(vUv-0.5));
+      col *= 0.72+0.28*vig;
+      gl_FragColor = vec4(col,1.0);
+    }`;
+
+  function shader(type,src){
+    const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    return s;
+  }
+  const prog=gl.createProgram();
+  gl.attachShader(prog,shader(gl.VERTEX_SHADER,VERT));
+  gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FRAG));
+  gl.linkProgram(prog);
+
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){start2D();return;}
+  gl.useProgram(prog);
+
+  const NX=90, NY=45, verts=[];
+  for(let j=0;j<=NY;j++){
+    for(let i=0;i<=NX;i++){
+      verts.push(-1+2*i/NX, -1+1.9*j/NY);
+    }
+  }
+  const idx=[];
+  for(let j=0;j<NY;j++){
+    for(let i=0;i<NX;i++){
+      const a=j*(NX+1)+i, b=a+1, c=a+NX+1, d=c+1;
+      idx.push(a,c,b, b,c,d);
+    }
+  }
+  const vb=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,vb);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+  const ib=gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
+
+  const loc=gl.getAttribLocation(prog,'aPos');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uTime=gl.getUniformLocation(prog,'uTime');
+
+  function resize(){
+    const r=glCanvas.getBoundingClientRect();
+    glCanvas.width=r.width*devicePixelRatio;glCanvas.height=r.height*devicePixelRatio;
+    gl.viewport(0,0,glCanvas.width,glCanvas.height);
+  }
+  window.addEventListener('resize',resize);resize();
+
+  const t0=performance.now();
+  function frame(){
+    const t=(performance.now()-t0)/1000;
+    gl.uniform1f(uTime,t);
+    gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>

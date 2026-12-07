@@ -192,6 +192,8 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.01em;margin
 .mcard .ic{font-size:26px;margin-bottom:14px}
 .mcard h4{font-size:16px;margin-bottom:8px}
 .mcard p{font-size:13px;color:var(--ink3);line-height:1.6}
+.mcard .demo-link{display:inline-block;margin-top:8px;color:var(--gold);font-weight:700;text-decoration:none;font-size:13px}
+.mcard .demo-link:hover{color:var(--yellow)}
 
 /* ---------- 页脚 ---------- */
 footer{background:var(--dark);color:#999;padding:50px 8vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
@@ -513,6 +515,7 @@ footer small{line-height:1.8}
   <div class="motion">
     <div class="mcard rev"><div class="ic">✨</div><h4>金色粒子</h4><p>Hero 背景微粒漂浮与连线，鼠标靠近产生扰动；密度按屏幕宽度自适应。</p></div>
     <div class="mcard rev"><div class="ic">🌊</div><h4>丝绸流体</h4><p>多层金黄 / 灰黑波浪错峰缓动，明度周期性流动，作为封面、章节过渡与数据氛围底图。</p></div>
+    <div class="mcard rev"><div class="ic">🧬</div><h4>3D 流体演示</h4><p>原生 WebGL 顶点位移 + 高度着色 + 流光，附技术栈对照与 2D 兜底。<br><a class="demo-link" href="demos/fluid-3d.html">打开 3D 流体演示 ↗</a></p></div>
     <div class="mcard rev"><div class="ic">🧊</div><h4>3D 倾斜卡片</h4><p>悬停时卡片按鼠标位置做轻微 rotateX / rotateY，离开回弹，用于组件与能力卡。</p></div>
     <div class="mcard rev"><div class="ic">📈</div><h4>滚动入场</h4><p>IntersectionObserver 驱动淡入上移，标签墙依次浮现；减少一次性倾泻。</p></div>
     <div class="mcard rev"><div class="ic">⚡</div><h4>悬停流光</h4><p>按钮与标签悬浮上移、翻色；强调色只在交互点出现，保持页面克制。</p></div>
