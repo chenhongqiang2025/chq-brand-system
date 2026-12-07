@@ -29,6 +29,7 @@ body{font-family:"Inter","Helvetica Neue","Microsoft YaHei","PingFang SC",sans-s
 #gate input:focus{border-color:var(--yellow)}
 #gate button{width:100%;height:44px;border:0;border-radius:12px;background:var(--yellow);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
 #gate .err{color:#FF7A6E;font-size:12px;margin-top:10px;min-height:16px}
+#gate .hint{color:#888;font-size:12px;margin-top:12px;text-align:center}
 
 /* ---------- 导航 ---------- */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:26px;padding:16px 40px;background:rgba(18,18,18,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -208,6 +209,8 @@ footer small{line-height:1.8}
   .scenes,.cards2{grid-template-columns:1fr}
   .swatches{grid-template-columns:1fr}
   .layers{grid-template-columns:1fr}
+  #gate .box{width:90vw;padding:28px 24px}
+  .hero .stats{gap:28px}
   section{padding:70px 6vw}
 }
 </style>
@@ -219,9 +222,10 @@ footer small{line-height:1.8}
     <div class="mark">C</div>
     <h3>CHQ Brand System</h3>
     <p>品牌设计系统参考站 · 内部访问</p>
-    <input id="gUser" placeholder="账号" autocomplete="username">
-    <input id="gPass" type="password" placeholder="口令" autocomplete="current-password">
+    <input id="gUser" placeholder="账号" autocomplete="username" value="chenhongqiang">
+    <input id="gPass" type="password" placeholder="口令" autocomplete="current-password" value="123456">
     <button id="gBtn">进入</button>
+    <div class="hint mono">默认账号 chenhongqiang ｜ 默认口令 123456</div>
     <div class="err" id="gErr"></div>
   </div>
 </div>
@@ -526,7 +530,7 @@ footer small{line-height:1.8}
 
 <script>
 // ---------- 登录门 ----------
-const GATE = { enabled:false, user:"chenhongqiang", pass:"123456", key:"chq_brand_gate_v1" };
+const GATE = { enabled:true, user:"chenhongqiang", pass:"123456", key:"chq_brand_gate_v1" };
 (function(){
   const gate=document.getElementById('gate');
   if(!GATE.enabled){gate.style.display='none';return;}
