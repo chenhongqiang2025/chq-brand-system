@@ -227,10 +227,10 @@ footer small{line-height:1.8}
     <div class="mark">C</div>
     <h3>CHQ Brand System</h3>
     <p>品牌设计系统参考站 · 内部访问</p>
-    <input id="gUser" placeholder="账号" autocomplete="username" value="chenhongqiang">
-    <input id="gPass" type="password" placeholder="口令" autocomplete="current-password" value="123456">
+    <input id="gUser" placeholder="账号" autocomplete="username" value="">
+    <input id="gPass" type="password" placeholder="口令" autocomplete="current-password" value="">
     <button id="gBtn">进入</button>
-    <div class="hint mono">默认账号 chenhongqiang ｜ 默认口令 123456</div>
+    <div class="hint mono">受邀方凭发放的账号与口令进入</div>
     <div class="err" id="gErr"></div>
   </div>
 </div>
@@ -536,7 +536,7 @@ footer small{line-height:1.8}
 
 <script>
 // ---------- 登录门 ----------
-const GATE = { enabled:true, user:"chenhongqiang", pass:"123456", key:"chq_brand_gate_v1" };
+const GATE = { enabled:true, user:"chq", pass:"CHQ123456", key:"chq_brand_gate_v1" };
 (function(){
   const gate=document.getElementById('gate');
   if(!GATE.enabled){gate.style.display='none';return;}
