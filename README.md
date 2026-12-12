@@ -11,10 +11,10 @@ CHQ 品牌视觉与组件统一参考站，基于高级商务明黄模板提取�
 HTML 末尾 `GATE` 配置：
 
 ```js
-const GATE = { enabled:true, user:"chenhongqiang", pass:"123456", key:"chq_brand_gate_v1" };
+const GATE = { enabled:true, user:"chq", pass:"CHQ123456", key:"chq_brand_gate_v1" };
 ```
 
-- `enabled:true` 当前启用；账号 `chenhongqiang`，口令 `123456`，已预填并在门内明示，点「进入」即可。
+- `enabled:true` 当前启用；账号 `chq`，口令 `CHQ123456`，已预填并在门内明示，点「进入」即可。
 - 登录态存浏览器 localStorage（键名 `chq_brand_gate_v1`）；如需关闭访问控制改为 `false`。
 
 ## 目录
